@@ -37,7 +37,7 @@ jobs:
             fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
           '
           npx cap add android
-          for dir in android/app/src/main/res/mipmap-*; do
+          for dir in android/app/src/main/res/mipmap-*dpi; do
             cp icon-512.png "$dir/ic_launcher.png" || true
             cp icon-512.png "$dir/ic_launcher_round.png" || true
             cp icon-512.png "$dir/ic_launcher_foreground.png" || true
