@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
-  "notes": "Initial Finora release with GenZ onboarding, auto-import, and custom icon.",
+  "version": "1.0.1",
+  "notes": "Sign Up / Log In button in side menu, zero-start, and updated Finora icon.",
   "apkUrl": "https://github.com/01Ritish/Finora/releases/latest"
 }
