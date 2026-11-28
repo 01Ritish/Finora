@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -154,6 +155,34 @@
         </div>
       </div>
 
+      <!-- REPORTS & ARCHIVE Group -->
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1.5">Reports &amp; Archive</div>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+          <button type="button" id="openReportsBtn" class="w-full flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition text-left">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-sm shrink-0">&#128202;</span>
+              <div>
+                <div class="font-semibold text-slate-900">Monthly Reports</div>
+                <div class="text-[11px] text-slate-400">Previous months, CSV &amp; Excel</div>
+              </div>
+            </div>
+            <span class="text-slate-400 text-sm">&rarr;</span>
+          </button>
+
+          <button type="button" id="celebrateWinBtn" class="w-full flex items-center justify-between px-3.5 py-3 hover:bg-emerald-50/60 transition text-left">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-sm shrink-0">&#127881;</span>
+              <div>
+                <div class="font-semibold text-emerald-900">Check Goal Milestone</div>
+                <div class="text-[11px] text-slate-400">Weekly &amp; monthly savings win</div>
+              </div>
+            </div>
+            <span class="text-slate-400 text-sm">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
       <!-- SHARE LINK Group -->
       <div>
         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1.5">Share Link</div>
@@ -171,7 +200,7 @@
         </div>
       </div>
 
-      <div class="text-center text-[11px] font-medium text-slate-400 pb-2">Current Version: v1.0.1</div>
+      <div class="text-center text-[11px] font-medium text-slate-400 pb-2">Current Version: v1.0.3</div>
     </div>
   </aside>
 
@@ -460,6 +489,17 @@
       <form id="quizForm" class="space-y-4">
         <!-- STEP 1: Login / Signup -->
         <div id="step1Panel" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="qName" class="block text-xs font-medium text-slate-700 mb-1">Your Name</label>
+              <input id="qName" type="text" placeholder="e.g. Aarav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="qAge" class="block text-xs font-medium text-slate-700 mb-1">Age</label>
+              <input id="qAge" type="number" min="15" max="99" step="any" placeholder="e.g. 22" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="qPhone" class="block text-xs font-medium text-slate-700 mb-1">Phone Number</label>
@@ -517,17 +557,6 @@
 
         <!-- STEP 2: Profile & Budget Setup -->
         <div id="step2Panel" class="hidden space-y-3.5">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="qName" class="block text-xs font-medium text-slate-700 mb-1">Your Name</label>
-              <input id="qName" type="text" placeholder="e.g. Aarav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-            </div>
-            <div>
-              <label for="qAge" class="block text-xs font-medium text-slate-700 mb-1">Age</label>
-              <input id="qAge" type="number" min="15" max="99" step="any" placeholder="e.g. 22" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-            </div>
-          </div>
-
           <div>
             <label for="qMonthlyIncome" class="block text-xs font-medium text-slate-700 mb-1">Monthly Income (₹)</label>
             <input id="qMonthlyIncome" type="number" min="0" step="any" placeholder="50000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
@@ -638,14 +667,21 @@
     </div>
   </div>
 
-  <!-- Alert Permission Modal -->
+  <!-- Alert Permission & Options Modal -->
   <div id="notifPermModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3 border-t-4 border-indigo-600">
-      <h3 class="font-bold text-base text-slate-900">Allow Finora Budget Alerts?</h3>
-      <p class="text-xs sm:text-sm text-slate-600">Get instant popups whenever your <strong>Day-wise</strong>, <strong>Week-wise</strong>, or <strong>Month-wise</strong> spending is about to exceed or exceeds your plan (plus 9 PM &amp; 11 PM check-ins).</p>
-      <div class="flex justify-end gap-2 pt-2">
+      <h3 class="font-bold text-base text-slate-900">Activate Finora Alerts</h3>
+      <p class="text-xs text-slate-600">Choose which alerts you want Finora to trigger automatically:</p>
+      <div class="space-y-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <label class="flex items-center justify-between cursor-pointer"><span class="font-medium text-slate-800">Day-wise Limit Alert</span><input id="optAlertDay" type="checkbox" checked class="w-4 h-4 accent-indigo-600" /></label>
+        <label class="flex items-center justify-between cursor-pointer"><span class="font-medium text-slate-800">Week-wise Limit Alert</span><input id="optAlertWeek" type="checkbox" checked class="w-4 h-4 accent-indigo-600" /></label>
+        <label class="flex items-center justify-between cursor-pointer"><span class="font-medium text-slate-800">Month-wise Savings Alert</span><input id="optAlertMonth" type="checkbox" checked class="w-4 h-4 accent-indigo-600" /></label>
+        <label class="flex items-center justify-between cursor-pointer"><span class="font-medium text-slate-800">9:00 PM &amp; 11:00 PM Check-Ins</span><input id="optAlertNight" type="checkbox" checked class="w-4 h-4 accent-indigo-600" /></label>
+        <label class="flex items-center justify-between cursor-pointer"><span class="font-medium text-slate-800">Weekly Statement Reminder</span><input id="optAlertStmt" type="checkbox" checked class="w-4 h-4 accent-indigo-600" /></label>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
         <button type="button" id="denyNotifBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Not Now</button>
-        <button type="button" id="allowNotifBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-700 hover:bg-indigo-800 text-white">Allow Alerts</button>
+        <button type="button" id="allowNotifBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-700 hover:bg-indigo-800 text-white">Allow &amp; Activate</button>
       </div>
     </div>
   </div>
@@ -722,11 +758,48 @@
     </div>
   </div>
 
+  <!-- Heartfelt Congratulations Modal -->
+  <div id="congratsModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center space-y-3 border-t-4 border-emerald-500">
+      <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-3xl">&#127881;</div>
+      <span id="congratsBadge" class="inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wide">Milestone Achieved</span>
+      <h3 id="congratsTitle" class="text-lg font-extrabold text-slate-900">Heartfelt Congratulations!</h3>
+      <p id="congratsBody" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div class="pt-2">
+        <button type="button" id="closeCongratsBtn" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">Keep Going!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Reports & Archive Repository Modal -->
+  <div id="reportsModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl space-y-4 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">Repository</span>
+          <h3 class="font-bold text-base text-slate-900 mt-1">Monthly Plans &amp; Expense Reports</h3>
+          <p class="text-xs text-slate-500">Auto-archives at month-end and resets your tracker for the new month.</p>
+        </div>
+        <button type="button" id="closeReportsBtn" class="text-slate-400 hover:text-slate-700 font-bold text-xl px-1">&times;</button>
+      </div>
+
+      <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
+        <div>
+          <div class="font-bold text-emerald-950">Current Active Month: <span id="reportsCurrentMonthLabel"></span></div>
+          <div class="text-emerald-800 mt-0.5">Closes automatically on the 1st of next month.</div>
+        </div>
+        <button type="button" id="archiveMonthNowBtn" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold shrink-0 transition">Close &amp; Archive Month</button>
+      </div>
+
+      <div id="reportsArchiveList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
   <!-- In-page Toast -->
   <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
   <script>
-    const STORAGE_KEY = 'finora_app_v4';
+    const STORAGE_KEY = 'finora_app_v5';
 
     const WEEK_META = {
       w1: { id: 'w1', label: 'Week 1 (Days 1–7)', days: 7, model: '50/30/20 Rule', advance: ['Auto-tag UPI merchants as Need vs. Want.', 'Cap Wants at 30% with mid-week nudges.', 'Sweep unspent Wants into savings weekly.'] },
@@ -745,6 +818,10 @@
       return {
         onboarded: false,
         alertsEnabled: false,
+        alertPrefs: { day: true, week: true, month: true, night: true, stmt: true },
+        activeMonth: '',
+        monthlyReports: [],
+        celebratedKeys: {},
         chartMode: 'pie',
         budgetAdjustMode: 'savings', // 'savings' (keep savings by reducing future weeks) | 'weeks' (keep future weeks)
         profile: {
@@ -778,6 +855,49 @@
     let state = loadState();
     let salaryChartInstance = null;
     let weeklyChartInstance = null;
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getCurrentMonthKey() {
+      return getTodayISO().slice(0, 7);
+    }
+
+    function getDaysInMonth(monthKey) {
+      const [y, m] = (monthKey || getCurrentMonthKey()).split('-').map(Number);
+      if (!y || !m) return 30;
+      return new Date(y, m, 0).getDate();
+    }
+
+    function formatMonthLabel(monthKey) {
+      const [y, m] = (monthKey || getCurrentMonthKey()).split('-').map(Number);
+      if (!y || !m) return monthKey;
+      return new Date(y, m - 1, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    }
+
+    function syncWeekLabelsForCalendar() {
+      const mk = state.activeMonth || getCurrentMonthKey();
+      const [y, m] = mk.split('-').map(Number);
+      const mon = new Date(y, m - 1, 1).toLocaleString('en-US', { month: 'short' });
+      const dim = getDaysInMonth(mk);
+      WEEK_META.w1.label = `Week 1 (${mon} 1–7)`;
+      WEEK_META.w2.label = `Week 2 (${mon} 8–14)`;
+      WEEK_META.w3.label = `Week 3 (${mon} 15–21)`;
+      WEEK_META.w4.label = `Week 4 (${mon} 22–${dim})`;
+      WEEK_META.w4.days = dim - 21;
+      const sel = document.getElementById('activeWeekSelect');
+      if (sel) {
+        sel.options[0].text = `${WEEK_META.w1.label}: 50/30/20`;
+        sel.options[1].text = `${WEEK_META.w2.label}: Zero-Based`;
+        sel.options[2].text = `${WEEK_META.w3.label}: Pay-First`;
+        sel.options[3].text = `${WEEK_META.w4.label}: Daily Cap`;
+      }
+    }
 
     function loadState() {
       try {
@@ -814,11 +934,12 @@
       const totalFixed = state.fixedItems.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
       const afterFixed = Math.max(0, state.salary - totalFixed);
       const variablePool = Math.max(0, afterFixed - state.savingsTarget);
-      const dailyLimit = variablePool / 30;
+      const daysInMo = getDaysInMonth(state.activeMonth || getCurrentMonthKey());
+      const dailyLimit = variablePool / daysInMo;
       const base = {
-        w1: Math.round(variablePool * (7 / 30)),
-        w2: Math.round(variablePool * (7 / 30)),
-        w3: Math.round(variablePool * (7 / 30))
+        w1: Math.round(variablePool * (7 / daysInMo)),
+        w2: Math.round(variablePool * (7 / daysInMo)),
+        w3: Math.round(variablePool * (7 / daysInMo))
       };
       base.w4 = Math.max(0, variablePool - (base.w1 + base.w2 + base.w3));
 
@@ -914,7 +1035,7 @@
       const loc = [p.city, p.stateName, p.country].filter(Boolean).join(', ');
       document.getElementById('drawerPaceLocation').textContent = loc ? `${loc}${p.email ? ' • ' + p.email : ''}` : '';
 
-      const selectedDate = document.getElementById('expDate').value || '2026-12-01';
+      const selectedDate = document.getElementById('expDate').value || getTodayISO();
       const todaySpent = state.expenses.filter(e => e.date === selectedDate).reduce((s, e) => s + (Number(e.amount) || 0), 0);
       const dailyExceeded = m.dailyLimit > 0 && todaySpent > m.dailyLimit;
       const dailyWarning = m.dailyLimit > 0 && todaySpent >= m.dailyLimit * warnRatio;
@@ -1233,7 +1354,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('expDate').value = '2026-12-01';
+      document.getElementById('expDate').value = getTodayISO();
       document.getElementById('activeWeekSelect').value = state.activeWeek;
       document.getElementById('manualWinnerSelect').value = state.manualWinner;
 
@@ -1265,7 +1386,180 @@
         state.onboarded = true;
         saveState();
         closeQuizModal();
+        function archiveMonth(monthKeyToArchive) {
+        const m = getBudgetMetrics();
+        const totalSpent = state.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const saved = Math.max(0, state.salary - m.totalFixed - totalSpent);
+        const bestId = getBestModelId(m);
+        state.monthlyReports = state.monthlyReports || [];
+        state.monthlyReports.unshift({
+          monthKey: monthKeyToArchive,
+          monthLabel: formatMonthLabel(monthKeyToArchive),
+          salary: state.salary,
+          fixed: m.totalFixed,
+          savingsTarget: state.savingsTarget,
+          savingsAchieved: saved,
+          variablePool: m.variablePool,
+          totalSpent,
+          bestModel: WEEK_META[bestId].model,
+          expenses: JSON.parse(JSON.stringify(state.expenses))
+        });
+        state.expenses = [];
+        state.statementUploadedWeeks = {};
+        state.activeMonth = getCurrentMonthKey();
+        state.activeWeek = getWeekFromDate(getTodayISO());
+        saveState();
+      }
+
+      function checkMonthRollover() {
+        const curMo = getCurrentMonthKey();
+        if (!state.activeMonth) {
+          state.activeMonth = curMo;
+          state.activeWeek = getWeekFromDate(getTodayISO());
+          saveState();
+          return;
+        }
+        if (state.activeMonth !== curMo) {
+          const prevMo = state.activeMonth;
+          archiveMonth(prevMo);
+          const lastRep = state.monthlyReports[0];
+          if (lastRep && lastRep.savingsAchieved >= lastRep.savingsTarget && lastRep.savingsTarget > 0) {
+            showCongrats('Monthly Savings Achieved!', `Heartfelt congratulations! You wrapped up ${lastRep.monthLabel} saving ${fmtINR(lastRep.savingsAchieved)} (beating your ${fmtINR(lastRep.savingsTarget)} goal). Your tracker is now refreshed for ${formatMonthLabel(curMo)}!`);
+          } else {
+            showToast(`${formatMonthLabel(prevMo)} archived! Fresh month ready.`);
+          }
+        }
+      }
+
+      function showCongrats(title, body) {
+        document.getElementById('congratsTitle').textContent = title;
+        document.getElementById('congratsBody').textContent = body;
+        const cm = document.getElementById('congratsModal');
+        cm.classList.remove('hidden');
+        cm.classList.add('flex');
+        if (typeof confetti === 'function') {
+          try { confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } }); } catch (e) {}
+        }
+      }
+
+      document.getElementById('closeCongratsBtn').addEventListener('click', () => {
+        document.getElementById('congratsModal').classList.add('hidden');
+        document.getElementById('congratsModal').classList.remove('flex');
+      });
+
+      document.getElementById('celebrateWinBtn').addEventListener('click', () => {
+        closeDrawer();
+        const m = getBudgetMetrics();
+        const activeId = state.activeWeek;
+        const st = getWeekStats(activeId, m.weeklyBudgets[activeId]);
+        const monthSpent = state.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const projSav = state.salary - m.totalFixed - monthSpent;
+        if (state.salary <= 0) {
+          showToast('Set your Monthly Income & Savings Target first!');
+          return;
+        }
+        if (st.spent <= m.weeklyBudgets[activeId]) {
+          showCongrats(
+            `Congrats on ${WEEK_META[activeId].label}!`,
+            `Heartfelt congratulations${state.profile.name ? ', ' + state.profile.name : ''}! You are on track for ${WEEK_META[activeId].label} with ${fmtINR(m.weeklyBudgets[activeId] - st.spent)} remaining and ${fmtINR(projSav)} projected monthly savings.`
+          );
+        } else {
+          showToast('Stay under your weekly limit to unlock the weekly win!');
+        }
+      });
+
+      function exportReportFile(rep, format) {
+        const headers = ['Month', 'Date', 'Week', 'Model', 'Item', 'Category', 'Type', 'App', 'Amount (INR)'];
+        const rows = (rep.expenses || []).map(e => [
+          rep.monthLabel, e.date, e.week, WEEK_META[e.week] ? WEEK_META[e.week].model : '',
+          `"${(e.item || '').replace(/"/g, '""')}"`, e.category, e.type, e.mode, e.amount
+        ].join(','));
+        const summary = [
+          '',
+          `Summary,Income: ${rep.salary},Fixed: ${rep.fixed},Target Savings: ${rep.savingsTarget},Achieved Savings: ${rep.savingsAchieved},Total Spent: ${rep.totalSpent},Best Model: ${rep.bestModel}`
+        ];
+        const content = [headers.join(','), ...rows, ...summary].join('\n');
+        const ext = format === 'xls' ? 'xls' : 'csv';
+        const mime = format === 'xls' ? 'application/vnd.ms-excel;charset=utf-8;' : 'text/csv;charset=utf-8;';
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `finora_${rep.monthKey}.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${rep.monthLabel} (${ext.toUpperCase()})`);
+      }
+
+      function renderReportsModal() {
+        document.getElementById('reportsCurrentMonthLabel').textContent = formatMonthLabel(state.activeMonth || getCurrentMonthKey());
+        const listEl = document.getElementById('reportsArchiveList');
+        const reps = state.monthlyReports || [];
+        if (reps.length === 0) {
+          listEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 text-center">No archived months yet. Reports appear here automatically at month-end (or click "Close &amp; Archive Month" above).</div>`;
+          return;
+        }
+        listEl.innerHTML = reps.map((r, idx) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+            <div>
+              <div class="font-bold text-slate-900">${r.monthLabel}</div>
+              <div class="text-slate-600 mt-0.5">Spent: ${fmtINR(r.totalSpent)} • Saved: <strong class="text-emerald-700">${fmtINR(r.savingsAchieved)}</strong> • Best: ${r.bestModel}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-rep-idx="${idx}" data-fmt="csv" class="dl-rep-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-700">CSV</button>
+              <button type="button" data-rep-idx="${idx}" data-fmt="xls" class="dl-rep-btn px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 font-semibold text-white">Excel</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('openReportsBtn').addEventListener('click', () => {
+        closeDrawer();
+        renderReportsModal();
+        const rm = document.getElementById('reportsModal');
+        rm.classList.remove('hidden');
+        rm.classList.add('flex');
+      });
+      document.getElementById('closeReportsBtn').addEventListener('click', () => {
+        document.getElementById('reportsModal').classList.add('hidden');
+        document.getElementById('reportsModal').classList.remove('flex');
+      });
+      document.getElementById('archiveMonthNowBtn').addEventListener('click', () => {
+        const cur = state.activeMonth || getCurrentMonthKey();
+        archiveMonth(cur);
+        renderReportsModal();
         renderAll();
+        const lastRep = state.monthlyReports[0];
+        if (lastRep && lastRep.savingsAchieved >= lastRep.savingsTarget && lastRep.savingsTarget > 0) {
+          showCongrats('Monthly Savings Achieved!', `Heartfelt congratulations! You saved ${fmtINR(lastRep.savingsAchieved)} in ${lastRep.monthLabel} and archived your report.`);
+        } else {
+          showToast(`${formatMonthLabel(cur)} archived & refreshed!`);
+        }
+      });
+      document.getElementById('reportsArchiveList').addEventListener('click', (e) => {
+        if (e.target.classList.contains('dl-rep-btn')) {
+          const idx = Number(e.target.getAttribute('data-rep-idx'));
+          const fmt = e.target.getAttribute('data-fmt');
+          const rep = (state.monthlyReports || [])[idx];
+          if (rep) exportReportFile(rep, fmt);
+        }
+      });
+
+      // Save alert option checkboxes
+      document.getElementById('allowNotifBtn').addEventListener('click', () => {
+        state.alertPrefs = {
+          day: document.getElementById('optAlertDay').checked,
+          week: document.getElementById('optAlertWeek').checked,
+          month: document.getElementById('optAlertMonth').checked,
+          night: document.getElementById('optAlertNight').checked,
+          stmt: document.getElementById('optAlertStmt').checked
+        };
+      });
+
+      checkMonthRollover();
+      syncWeekLabelsForCalendar();
+      document.getElementById('activeWeekSelect').value = state.activeWeek;
+      renderAll();
       checkForAppUpdate();
       });
 
@@ -1428,14 +1722,14 @@
           const yy = dmy[3].length === 2 ? '20' + dmy[3] : dmy[3];
           return `${yy}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
         }
-        return document.getElementById('expDate').value || '2026-12-01';
+        return document.getElementById('expDate').value || getTodayISO();
       }
 
       function parseUpiLines(rawText) {
         const lines = (rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         let added = 0;
         let lastWeek = state.activeWeek;
-        let lastDate = document.getElementById('expDate').value || '2026-12-01';
+        let lastDate = document.getElementById('expDate').value || getTodayISO();
         lines.forEach(line => {
           if (/\b(credited|received|refund|cashback)\b/i.test(line) && !/\b(debited|paid|sent|spent)\b/i.test(line)) return;
           const amtMatch = line.match(/(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/i) || line.match(/\b([\d,]+(?:\.\d{1,2})?)\s*(?:debited|paid|sent)\b/i);
@@ -1466,7 +1760,7 @@
         const idxAmt = headers.findIndex(h => /amount|debit|withdrawal|paid/.test(h));
         let added = 0;
         let lastWeek = state.activeWeek;
-        let lastDate = document.getElementById('expDate').value || '2026-12-01';
+        let lastDate = document.getElementById('expDate').value || getTodayISO();
         for (let i = 1; i < lines.length; i++) {
           const cols = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || lines[i].split(',');
           const clean = cols.map(c => c.replace(/^"|"$/g, '').trim());
@@ -1548,7 +1842,7 @@
 
       document.getElementById('expenseForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const date = document.getElementById('expDate').value || '2026-12-01';
+        const date = document.getElementById('expDate').value || getTodayISO();
         const amount = Number(document.getElementById('expAmount').value) || 0;
         const item = (document.getElementById('expItem').value || '').trim();
         const category = document.getElementById('expCategory').value;
@@ -1569,7 +1863,7 @@
       });
 
       document.getElementById('logNoSpendBtn').addEventListener('click', () => {
-        const date = document.getElementById('expDate').value || '2026-12-01';
+        const date = document.getElementById('expDate').value || getTodayISO();
         const week = getWeekFromDate(date);
         state.expenses.push({ id: 'exp_' + Date.now(), date, week, item: 'No-Spend Day', category: 'Other', type: 'Need', mode: 'Cash', amount: 0 });
         saveState();
@@ -1751,7 +2045,7 @@
         }
       });
 
-      const APP_VERSION = '1.0.1';
+      const APP_VERSION = '1.0.3';
       async function checkForAppUpdate() {
         try {
           const url = 'https://01ritish.github.io/Finora/version.json?t=' + Date.now();
