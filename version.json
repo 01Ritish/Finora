@@ -1,5 +1,5 @@
 {
-  "version": "1.0.6",
-  "notes": "Per-login account memory (Email/Phone/Name/Age) + seamless zero-data-loss updates.",
+  "version": "1.0.7",
+  "notes": "Security hardening (XSS), input validation, backup/restore, offline fixes.",
   "apkUrl": "https://github.com/01Ritish/Finora/releases/download/latest/Finora.apk"
 }
