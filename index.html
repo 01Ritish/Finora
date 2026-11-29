@@ -200,7 +200,20 @@
         </div>
       </div>
 
-      <div class="text-center text-[11px] font-medium text-slate-400 pb-2">Current Version: v1.0.4</div>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <button type="button" id="manualUpdateCheckBtn" class="w-full flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-violet-50 border border-violet-200 flex items-center justify-center text-sm shrink-0">&#11015;</span>
+            <div>
+              <div class="font-semibold text-slate-900">Check for New Version</div>
+              <div class="text-[11px] text-slate-400">Download latest Finora APK</div>
+            </div>
+          </div>
+          <span class="text-slate-400 text-sm">&rarr;</span>
+        </button>
+      </div>
+
+      <div class="text-center text-[11px] font-medium text-slate-400 pb-2">Current Version: v1.0.5</div>
     </div>
   </aside>
 
@@ -752,7 +765,7 @@
       </div>
       <p id="updateModalNotes" class="text-xs sm:text-sm text-slate-600">A newer version of Finora is ready.</p>
       <div class="flex flex-wrap justify-end gap-2 pt-2">
-        <a id="downloadApkLink" href="https://github.com/01Ritish/Finora/releases/latest" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Download APK</a>
+        <a id="downloadApkLink" href="https://github.com/01Ritish/Finora/releases/download/latest/Finora.apk" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Download APK</a>
         <button type="button" id="applyUpdateBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-violet-700 hover:bg-violet-800 text-white">Update Now</button>
       </div>
     </div>
@@ -2045,16 +2058,17 @@
         }
       });
 
-      const APP_VERSION = '1.0.4';
-      async function checkForAppUpdate() {
+      const APP_VERSION = '1.0.5';
+      async function checkForAppUpdate(forceShow = false) {
         try {
           const url = 'https://01ritish.github.io/Finora/version.json?t=' + Date.now();
           const res = await fetch(url, { cache: 'no-store' });
           if (!res.ok) return;
           const data = await res.json();
-          if (data && data.version && data.version !== APP_VERSION) {
-            document.getElementById('updateModalTitle').textContent = `Finora v${data.version} Available`;
-            document.getElementById('updateModalNotes').textContent = data.notes || 'A new update is ready with improvements.';
+          if (data && data.version && (data.version !== APP_VERSION || forceShow)) {
+            const isNew = data.version !== APP_VERSION;
+            document.getElementById('updateModalTitle').textContent = isNew ? `Finora v${data.version} Available` : `Finora v${APP_VERSION} (Latest)`;
+            document.getElementById('updateModalNotes').textContent = isNew ? (data.notes || 'A new update is ready!') : 'You are on the latest version, or tap Download APK to reinstall.';
             if (data.apkUrl) document.getElementById('downloadApkLink').href = data.apkUrl;
             const um = document.getElementById('updateModal');
             um.classList.remove('hidden');
@@ -2062,6 +2076,11 @@
           }
         } catch (e) { /* offline or not yet deployed */ }
       }
+
+      document.getElementById('manualUpdateCheckBtn').addEventListener('click', async () => {
+        closeDrawer();
+        await checkForAppUpdate(true);
+      });
 
       document.getElementById('closeUpdateModalBtn').addEventListener('click', () => {
         document.getElementById('updateModal').classList.add('hidden');
